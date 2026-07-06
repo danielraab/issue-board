@@ -1,0 +1,1129 @@
+ Ich möchte gerne ein neues neues Tool, Webtool erstellen, nämlich ein Issue Board. Und du sollst die Rolle des Requirement Engineers bzw. des Software- und Systemarchitekten übernehmen und mir helfen, die Anforderungen zu spezifizieren und die richtigen Fragen zu stellen.
+
+Hallo! Das ist ein fantastisches Projekt. Ein Issue Board ist ein hervorragendes Werkzeug, um Workflows zu visualisieren und die Zusammenarbeit in Teams zu strukturieren.
+
+Ich schlüpfe liebend gerne in die Doppelrolle des Requirements Engineers und Software-/Systemarchitekten. Meine Aufgabe ist es jetzt, deine Vision aus dem Kopf in ein konkretes, umsetzbares Konzept zu verwandeln. Dabei werden wir die richtige Balance zwischen coolen Features und einer soliden, skalierbaren Architektur finden.
+
+Lass uns direkt mit der Anforderungsanalyse (Phase 1) starten. Um die funktionalen und nicht-funktionalen Anforderungen zu verstehen, habe ich die wichtigsten Fragen für dich in drei Blöcke unterteilt:
+1. Core Features & Workflow (Die funktionalen Anforderungen)
+
+Ein Issue Board lebt von seiner Dynamik. Wie genau soll deines funktionieren?
+
+    Der Board-Aufbau: Soll es ein klassisches Kanban-Board sein (z. B. To Do, In Progress, Done) oder müssen Benutzer eigene Spalten (Workflows) flexibel erstellen können?
+
+    Das "Issue" (Ticket): Welche Daten muss ein Ticket enthalten? (z. B. Titel, Beschreibung, Zuweisung an Personen, Priorität, Fälligkeitsdatum, Labels/Tags, Schätzungen in Story Points).
+
+    Interaktion: Ist Drag-and-Drop für das Verschieben von Tickets zwischen Spalten ein absolutes Must-have für dich, oder reicht für die erste Version (MVP) ein Klick-Menü?
+
+2. Benutzerverwaltung & Kollaboration
+
+Wer nutzt das Tool und wie arbeiten sie zusammen?
+
+    Rechtemanagement: Gibt es verschiedene Rollen? (z. B. Admin, der Boards löschen darf; Mitglied, das Tickets bearbeitet; Betrachter, der nur liest).
+
+    Echtzeit-Aktualisierung (Real-time): Müssen Änderungen sofort bei allen Benutzern live auf dem Bildschirm erscheinen, wenn jemand ein Ticket verschiebt (wie bei Trello oder Jira), oder reicht ein Neuladen der Seite?
+
+3. Technische Rahmenbedingungen (Architektur-Einflüsse)
+
+Hier wechseln wir kurz den Hut hin zum Architekten:
+
+    Plattform & Tech-Stack Präferenzen: Hast du bereits Lieblingstechnologien, die du nutzen möchtest (z. B. React, Vue, Svelte für das Frontend; Node.js, Python, Go für das Backend)?
+
+    Skalierung & Hosting: Ist das ein reines Hobby-Projekt für dich und ein paar Freunde, oder soll es ein kommerzielles SaaS-Produkt (Software-as-a-Service) werden, das potenziell Tausende Nutzer hostet?
+
+    Tipp für den Start: Mach dir keinen Stress, alles perfekt zu beantworten. Wir können mit einem MVP (Minimum Viable Product) starten – also den absolut minimalen Features, die das Tool braucht, um nützlich zu sein.
+
+Welche dieser Punkte sind dir für den Anfang am wichtigsten, oder hast du schon eine ganz bestimmte Kern-Idee, die dein Board von Jira, Trello oder GitHub Projects unterscheidet?
+
+Ein Kernfeature soll sein, dass man verschiedene Boards, also ein Admin verschiedene Boards erstellen kann. Auf der Dashboardseite kann ein User dann das Board auswählen und darin ein Issue erstellen bzw. die vorhandenen Issues, für die er Berechtigungen hat, sehen. Ein Issue soll einen Typen haben können. Dieser Typ kann frei konfiguriert werden. Weiters hat ein Issue einen Status und ebenfalls dieser Status soll frei konfiguriert werden können, also in einem speziellen Setting, auf einer speziellen Settingseite sollen die Typen und die Stati, die Statusse definiert werden können und auch welche Typen welche Stati haben können. Weiters soll ein Issue einen Titel, Beschreibung haben, einen Creator oder einen Reporter, einen Assignee, der zuständig ist dafür, eine Priorität und Tags sollen vergeben werden können. Und eine Schätzung, die frei konfiguriert werden kann, also Storypoints oder auf Stunden bzw. Tagebasis. Eine Listenansicht ist für den ersten Prototypen und für die erste Version ausreichend, es muss nicht wirklich ein Kanbanboard sein mit Drag and Drop Möglichkeiten. Eine einfache Listenansicht mit schneller Bearbeitung der einzelnen ähm Felder reicht aus. Weiters soll es die Möglichkeiten von Actions geben. Hinter Actions ähm können sich Werk, können sich äh Webhooks verstecken, um z.B. ein Ticket ähm in Open Project zu erstellen, aus einem Issue. Es können kann aber auch das Versenden eines E-Mails sein. Generell soll es auch möglich sein, zu Issues Kommentare abzugeben. Dies ist ein wesentlicher Punkt, ein wichtiges Feature, die Kommentarfunktion.
+
+Das nimmt doch schon richtig gute Formen an! Als Requirements Engineer freue ich mich über diese klaren Vorstellungen. Du hast das MVP (Minimum Viable Product) perfekt eingegrenzt: Eine funktionale Listenansicht statt Drag-and-Drop spart uns anfangs massiv Entwicklungszeit, während die flexible Konfiguration und das Action-Feature den eigentlichen Kernwert deines Tools ausmachen.
+
+Ich habe deine Anforderungen strukturiert zusammengefasst und direkt aus Architektursicht analysiert, um die nächsten Schritte abzuleiten.
+📋 Anforderungsprofil (MVP-Spezifikation)
+1. Datenmodell & Konfiguration (Das Herzstück)
+
+Dein Tool ist stark datengetrieben und hochgradig anpassbar. Wir benötigen ein dynamisches Datenmodell:
+
+    Boards & Berechtigungen: Ein Admin erstellt Boards. Nutzer sehen auf ihrem Dashboard nur Boards (und die darin enthaltenen Issues), für die sie eine Leseberechtigung haben.
+
+    Dynamische Issue-Typen & Status-Mapping: Auf einer Einstellungsseite wird definiert:
+
+        Welche Typen gibt es (z. B. Bug, Feature, Task)?
+
+        Welche Status gibt es (z. B. Offen, In Analyse, Fertig)?
+
+        Matrix/Workflow: Welcher Typ darf welche Status durchlaufen? (Architektur-Hinweis: Das erfordert eine Zustandstabelle/State-Machine im Backend).
+
+    Issue-Felder: Titel, Beschreibung, Creator/Reporter, Assignee, Priorität, Tags.
+
+    Flexible Schätzung (Estimation): Das Feld muss umschaltbar sein (Story Points, Stunden, Tage) – das bedeutet, wir speichern den Wert am besten als Zahl und den Typen als Metadaten-String.
+
+2. Benutzeroberfläche (UI/UX)
+
+    Dashboard: Die Einstiegsseite zur Board-Auswahl.
+
+    Listenansicht (List View): Fokus auf "Quick Editing". Felder sollen direkt in der Liste (Inline-Editing) oder über ein schnelles Overlay-Panel editierbar sein, ohne dass man die Seite komplett neu laden muss.
+
+    Einstellungsseite: Für Admins zur Konfiguration der Typen, Status und Schätzungs-Formate.
+
+3. Erweiterte Funktionen & Kollaboration
+
+    Kommentarfunktion: Ein absolutes Kernfeature. Issues benötigen eine 1:n-Beziehung zu Kommentaren (inkl. Zeitstempel und Autor).
+
+    Action-Engine (Webhooks & Mail): Wenn ein bestimmtes Ereignis eintritt (z. B. Status wechselt auf "Genehmigt"), wird eine Aktion getriggert:
+
+        Webhook: Ein HTTP-Post an ein externes System (wie OpenProject).
+
+        E-Mail: Benachrichtigung an vordefinierte Empfänger.
+
+🛠️ Architektonische Erst-Einschätzung
+
+Da du ein flexibles Status-Mapping und eine Action-Engine planst, wechseln wir zum Architekten-Hut:
+
+    Backend & Event-System: Für die "Actions" (Webhooks/E-Mails) eignet sich ein Event-driven Ansatz. Sobald ein Issue aktualisiert wird, wirft das Backend ein Event (z. B. IssueUpdated). Eine Hintergrund-Komponente (Worker/Queue) fängt dieses Event ab und führt die Webhooks oder den Mailversand asynchron aus. Dadurch bleibt die Benutzeroberfläche für den Nutzer superschnell.
+
+    Datenbank: Aufgrund der starken Verknüpfungen (User -> Rollen -> Boards -> Issues -> Kommentare) ist eine klassische relationale Datenbank (z. B. PostgreSQL) hier die stabilste und sauberste Wahl. Die dynamischen Felder (wie die flexiblen Schätzungen oder Action-Konfigurationen) lassen sich dort hervorragend über JSONB-Spalten abbilden.
+
+Um das Konzept für die technische Umsetzung (Tech-Stack und Datenmodell) finalisieren zu können, müssen wir das Action-Feature noch ganz kurz schärfen:
+
+Sollen diese Actions (wie das Senden einer Mail oder der Webhook zu OpenProject) automatisch im Hintergrund durch eine Statusänderung ausgelöst werden, oder soll der Nutzer im Issue aktiv auf einen "Aktion ausführen"-Button klicken können?
+
+Ich bin noch nicht ganz fertig mit meine Anforderungen. Es soll drei Arten von Rollen geben: Administratoren, Mitglieder und Moderatoren. Weiter kann es auch, weiters kann es auch möglich sein, dass ein Board erlaubt, dass man ohne Login Issues erstellt. Es soll moglich sein dass man in komentaren und Beschreibungen andere user markiert. bei issues soll es möglich sein dateien anzuhängen und in kommentaren sowie bei Beschreibungen bilder via drag and drop und über die Zwischenablage einzufügen.
+
+Mann soll issues auch watchen können und Benachrichtigen(pwa Benachrichtigen bzw email) bekommen wenn sich etwas ändert oder man makiert wird.
+
+Das sind fantastische Ergänzungen! Damit verlässt das Tool den Bereich eines einfachen Prototypen und bekommt echte Enterprise- und Community-Features. Besonders die Option für anonyme Einreichungen und das "Mentions"-System (Nutzer markieren) bringen extrem viel Mehrwert, verändern aber auch die Anforderungen an die Architektur.
+
+Ich habe diese neuen Punkte direkt in unser Anforderungsprofil eingearbeitet und die technischen Konsequenzen analysiert.
+📋 Erweiterung des Anforderungsprofils
+1. Verfeinertes Rollen- und Rechtemodell
+
+Wir erweitern das System auf drei feste Rollen pro Board  sowie einen globalen Sonderfall:
+
+    Administrator: Voller Zugriff auf Board-Einstellungen, Spalten-/Status-Mapping und Actions.
+
+    Moderator (Neu): Kann Issues verwalten, verschieben, editieren und potenziell Kommentare moderieren (löschen/bearbeiten), hat aber keinen Zugriff auf die Admin-Einstellungen des Boards.
+
+    Mitglied: Kann Issues erstellen, bearbeiten und kommentieren.
+
+    Public / Anonym (Neu): Boards können so konfiguriert werden, dass externe Nutzer ohne Login Issues erstellen dürfen (z. B. für öffentliches Feedback oder Bug-Reports).
+
+2. Rich Content & Files (Anhänge & Editor)
+
+    Issue-Anhänge: Generelle Möglichkeit, Dateien (PDFs, Logs etc.) an ein Issue anzuhängen.
+
+    Inline-Bilder: In Beschreibungen und Kommentaren müssen Bilder via Drag-and-Drop oder direkt aus der Zwischenablage (Strg+V) eingefügt werden können.
+
+    Mentions (@User): In Kommentaren und Beschreibungen können andere Nutzer mit @Benutzername markiert werden.
+
+3. Benachrichtigungen & Watch-System
+
+    Watch-Funktion: Nutzer können ein Issue "watchen" (beobachten), um automatische Updates zu erhalten.
+
+    Kanäle: Benachrichtigungen bei Änderungen oder Erwähnungen erfolgen über:
+
+        E-Mail.
+
+        PWA Push-Notifications (direkt auf das Smartphone oder den Desktop, auch wenn der Browser geschlossen ist).
+
+🛠️ Architektonische Auswirkungen (Update)
+
+Als Architekt sehe ich hier drei große Blöcke, die wir im Backend-Design von Anfang an berücksichtigen müssen:
+A. Sicherheit & "Anonyme" Issues
+
+Wenn Nutzer ohne Login Issues erstellen dürfen, müssen wir das System vor Spam schützen (z. B. durch ein unsichtbares Captcha oder Rate-Limiting pro IP-Adresse). Im Datenmodell wird das Feld Creator/Reporter bei solchen Issues entweder leer gelassen oder mit einem System-User "Anonymous" verknüpft.
+B. File-Storage & Markdown-Editor
+
+    Für die Bilder und Anhänge benötigen wir einen Object Storage (wie AWS S3, MinIO oder Supabase Storage).
+
+    Wenn ein Bild per Drag-and-Drop in den Editor gezogen wird, lädt das Frontend das Bild im Hintergrund sofort auf den Speicher hoch, erhält eine URL zurück und bettet diese als Bild-Link (z. B. im Markdown-Format) in den Text ein.
+
+C. Das Benachrichtigungs-System (PWA & Mail)
+
+Das zuvor erwähnte Event-driven System  wird nun umso wichtiger:
+
+[Issue geändert / User markiert] 
+       │
+       ▼
+ ┌───────────────┐
+ │ Event-Trigger │
+ └───────┬───────┘
+         │
+         ├────────────────────────┐
+         ▼                        ▼
+ ┌───────────────┐        ┌───────────────┐
+ │  Mail-Service │        │  PWA Push-    │
+ │               │        │  Service      │
+ └───────────────┘        └───────────────┘
+
+Wenn ein Event wie UserMentioned oder IssueUpdated feuert, prüft der Hintergrund-Dienst, wer das Ticket "watcht" oder wer markiert wurde, und pusht die Nachricht asynchron raus.
+
+Das Konzept steht damit auf einem extrem soliden Fundament. Um das Ganze nun in Richtung Tech-Stack und Datenmodellierung zu treiben, habe ich eine finale Frage zu den Benachrichtigungen:
+
+Soll es für die Nutzer auch eine "In-App"-Benachrichtigungsliste geben (also ein kleines Glocken-Symbol oben rechts in der App, wo ungelesene Erwähnungen aufgelistet werden), oder reichen die externen Kanäle (E-Mail und PWA-Push) vollkommen aus?
+
+Echtzeit aktualisierungen wären ein nice to have aber nicht zwingend..
+
+Login soll via einem oder mehrerer oauth provider funktionieren.
+
+Wurde react oder nextjs für das frontend und Quarkus für das backend vorschlagen.
+
+Es soll ein open-source, self-hostable tool werden.
+
+Die actions/webhooks müssen vorerst nur manuell ausgelöst werden können. Es soll jedoch konfiguriert werden können welche rolle eine aktion auslöst und alle auslösungen protokolliert werden.
+
+Für die Benachrichtigen soll es eine eigene seite geben und auch ein Glocke Symbol mit der anzahl der ungelesenen Benachrichtigen.
+
+Die Benachrichtigungs kanäle sollen abstrahiert sein, sodass später andere kanäle einfach hinzugefügt werden können (wie zb ms teams).
+
+Ein nutzer soll nicht annonym sondern nur ohne login issues erstellen können (wenn konfiguriert), er muss dann name und email angeben ist aber nicht zwangsläufig ein user. Gut wäre hier trotzdem einen dummy user mit seiner email anzulegen und diesen als creator zu referenzieren.
+
+Der file-storage soll ebenfalls abstrahiert sein, sodass ein austausch moglich ist (lokal am server, oder eine s3 speicher (zb cloudflare r2))
+
+Das nimmt jetzt richtig professionelle Züge an! Als Systemarchitekt schlägt mein Herz bei diesen Vorgaben höher: Open-Source, self-hosted, stark abstrahiert (Storage & Notification Provider) und ein moderner Tech-Stack mit Quarkus und React/Next.js. Das Konzept verschiebt sich damit von einer einfachen App hin zu einer modularen, zukunftssicheren Plattform. Ich habe die neuen Anforderungen strukturiert in unser Profil eingearbeitet und die architektonischen Leitlinien für deinen Stack definiert.
+📋 Finale MVP-Spezifikation & Anpassungen
+1. Authentifizierung & "User ohne Login"
+
+    OAuth-First: Die reguläre Registrierung und der Login laufen ausschließlich über konfigurierbare OAuth-Provider (z. B. GitHub, GitLab, Google, Keycloak).
+
+    Gast-Einreichungen (Ohne Login): Wenn ein Board dies erlaubt, gibt ein Gast beim Erstellen Name und E-Mail an.
+
+        Architektur-Lösung: Das System legt im Hintergrund automatisch einen "Schatten-User" (Dummy-User) mit dieser E-Mail-Adresse an, falls er nicht existiert. Dieser wird als Creator referenziert. So bleibt die relationale Integrität der Datenbank perfekt erhalten.
+
+2. Erweitertes Action- & Audit-System
+
+    Manuelle Auslöser: Actions (Webhooks, E-Mails) werden im ersten Schritt manuell über die Oberfläche getriggert.
+
+    Rollenbasierte Actions: In den Board-Einstellungen wird definiert, welche Rolle (z. B. nur Admins und Moderatoren) welche Aktion ausführen darf.
+
+    Audit-Log (Protokollierung): Jede Ausführung einer Action wird fälschungssicher protokolliert (Wer, Wann, Welche Action, Status der Ausführung).
+
+3. Benachrichtigungs-Zentrale (In-App & Kanäle)
+
+    UI-Komponenten: Es gibt ein Glocken-Symbol (mit Badge für die Anzahl ungelesener Meldungen) im Header sowie eine dedizierte Benachrichtigungs-Übersichtsseite.
+
+    Abstraktion (Notification Provider): Das Backend sendet Benachrichtigungen nicht direkt, sondern nutzt ein Notification Interface. Für das MVP implementieren wir Mail und PWA. MS Teams oder Discord können später als neue Klassen hinzugefügt werden, ohne das Kernsystem anzufassen.
+
+4. Speicher-Abstraktion (Storage Provider)
+
+    Über ein Storage Interface wird die Dateiablage entkoppelt. Über Umgebungsvariablen (ENV) kann der Hoster beim Starten wählen zwischen:
+
+        LocalFileSystemStorage (Speichern direkt auf der Server-Festplatte – ideal für einfaches Self-Hosting).
+
+        S3CompatibleStorage (Für AWS S3, Cloudflare R2, MinIO).
+
+🏗️ Vorgeschlagener Technologie-Stack
+
+Dein Technologie-Vorschlag passt perfekt zu einem robusten Self-Hosted-Ansatz:
+Schicht	Technologie	Begründung aus Architektursicht
+Frontend	Next.js (React)	Hervorragend für das Dashboard und die Listenansicht. Da es self-hosted sein soll, bietet sich der Standalone-Build-Modus an, um ein kompaktes Node.js-Frontend auszuliefern.
+Backend	Quarkus (Java)	Extrem performant, startet in Millisekunden und verbraucht sehr wenig RAM (wichtig für Self-Hosting auf kleinen Servern!). Bietet mit Mutiny exzellente reaktive Features für eventuelle spätere Echtzeit-Updates.
+Datenbank	PostgreSQL	Bildet die relationalen Beziehungen ab. Die Protokolle (Audit-Logs) und flexiblen Schätzungen/Actions lassen sich perfekt in JSONB-Spalten sichern.
+🗺️ Nächster Schritt: Das Domain-Datenmodell
+
+Als Requirements Engineer und Architekt würde ich nun vorschlagen, dass wir das Datenmodell (Entity-Relationship) skizzieren, da dieses das Fundament für dein Quarkus-Backend bildet.
+
+Sollen wir als Nächstes die genauen Tabellen und deren Beziehungen (z. B. wie die flexiblen Typen, Stati und der Workflow-Zustand abgebildet werden) definieren, oder möchtest du zuerst die API-Endpunkte für die Listenansicht und das Action-Triggering besprechen?
+
+Als freature ergänzen wir noch dass issues einen aktivity tracker haben, dh alle Änderungen an einem issue werden hier mit beatbeiter und Zeitstempel eingetragen und sind beim issue sichtbar.
+
+Das ist eine hervorragende Ergänzung! Ein Activity Tracker (oder Audit Trail) für die einzelnen Issues ist für die Nachvollziehbarkeit im Team absolut essenziell. Als Systemarchitekt freut mich das besonders, da wir dieses Feature elegant mit unserem bereits geplanten Event-System verknüpfen können.
+
+Ich integriere diese Anforderung direkt in unsere Spezifikation.
+📋 Erweiterung des Anforderungsprofils: Activity Tracker
+
+Jedes Issue erhält ein lückenloses, chronologisches Protokoll aller Aktivitäten, das für berechtigte Nutzer direkt am Ticket sichtbar ist.
+
+    Erfasste Ereignisse:
+
+        Erstellung des Issues.
+
+        Änderung von Feldern (z. B. Statuswechsel von "Offen" zu "In Analyse", Änderung des Assignees, Anpassung der Schätzung). Dabei wird immer der alte Wert und der neue Wert festgehalten.
+
+        Hinzufügen oder Löschen von Dateiangehängen.
+
+        Auslösen einer manuellen Action (inklusive Verweis auf das globale Action-Protokoll ).
+
+    Metadaten pro Eintrag: Jeder Eintrag im Activity Tracker speichert zwingend:
+
+        Zeitstempel (Timestamp mit Zeitzone).
+
+        Akteur (Der User, der die Änderung vorgenommen hat, bzw. der "Schatten-User" bei Gast-Änderungen ).
+
+        Typ der Änderung (z. B. FIELD_CHANGED, ACTION_TRIGGERED, FILE_UPLOADED).
+
+🛠️ Architektonische Umsetzung im Quarkus-Backend
+
+Aus Sicht der Softwarearchitektur lösen wir das am besten über das Observer-Pattern und entkoppeln es komplett von der eigentlichen Business-Logik der Issue-Bearbeitung:
+
+[Nutzer ändert Status] ──> [Issue Service aktualisiert DB]
+                                      │
+                                      ▼
+                        🔥 Wirft Event: "IssueUpdated"
+                                      │
+               ┌──────────────────────┴──────────────────────┐
+               ▼                                             ▼
+   ┌───────────────────────┐                     ┌───────────────────────┐
+   │ Activity Log Consumer │                     │ Notification Consumer │
+   │ (Schreibt in DB)      │                     │ (Triggert Mail/PWA)   │
+   └───────────────────────┘                     └───────────────────────┘
+
+    Event-Driven Logging: Wenn ein User ein Issue bearbeitet, wirft der entsprechende Quarkus-Service ein internes Event (z. B. IssueUpdatedEvent, das den alten und neuen Zustand des Issues enthält).
+
+    Asynchroner Consumer: Ein separater Service fängt dieses Event ab und schreibt die Änderungen asynchron in eine issue_activities-Tabelle. Vorteil: Das Speichern der Änderung für den Nutzer wird nicht verzögert.
+
+    Datenbank-Struktur (PostgreSQL): Um flexibel auf zukünftige Ticket-Felder reagieren zu können, speichern wir die eigentlichen Payload-Details (wie alten/neuen Wert) am besten in einer JSONB-Spalte.
+
+Mit dem Activity Tracker, der Benachrichtigungs-Zentrale , den Actions und dem flexiblen Rollenmodell  haben wir nun ein richtig rundes, professionelles MVP-Konzept beisammen.
+
+Wollen wir nun wie vorgeschlagen mit dem Domain-Datenmodell (Entity-Relationship-Design) für PostgreSQL starten, um zu sehen, wie die Tabellen für Boards, Issues, Status-Mapping und Aktivitäten ineinandergreifen? Oder gibt es noch ein Feature, das dir auf dem Herzen liegt?
+
+Habe ich must have features vergessen ?
+
+Als Requirements Engineer werfe ich noch einmal einen professionellen Blick auf unsere bisherige Spezifikation. Für ein vollwertiges, produktiv einsetzbares MVP (Minimum Viable Product) eines Issue-Boards fehlen uns tatsächlich noch ein paar kritische Must-Have-Features, an die man oft erst denkt, wenn die Software im eignen Team läuft.
+
+Wenn wir diese Punkte ignorieren, wird das Tool im Alltag schnell unbenutzbar. Hier sind die 4 wichtigsten Lücken, die wir unbedingt noch schließen müssen:
+1. Suche, Filter & Sortierung (Listen-Essentials)
+
+Da wir uns gegen ein Kanban-Board und für eine effiziente Listenansicht entschieden haben, ist dieses Feature das absolute Überlebenswerkzeug für den Nutzer. Sobald ein Board mehr als 20 Issues hat, verliert man ohne das die Übersicht.
+
+    Must-Have-Anforderung: * Eine Freitextsuche (durchsucht Titel und Beschreibung).
+
+        Schnellfilter nach: Zugeordnet an mich (Assignee), Status, Typ und Priorität.
+
+        Sortierung nach Erstellungsdatum oder Fälligkeit.
+
+2. Paginierung / Lazy Loading
+
+Als Architekt muss ich hier die Performance im Auge behalten.
+
+    Must-Have-Anforderung: Die Listenansicht darf niemals versuchen, alle 5.000 Issues eines Boards auf einmal aus der PostgreSQL-Datenbank zu laden. Wir brauchen im Backend und Frontend eine Paginierung (z. B. 50 Issues pro Seite) oder ein automatisches Nachladen beim Scrollen (Infinite Scroll / Lazy Loading).
+
+3. Issue-Identifikator (Der Ticket-Key)
+
+Ein Nutzer kann im Alltag nicht sagen: "Schau dir mal bitte das Ticket 'Fehler beim Login' an", wenn es diesen Titel fünfmal gibt.
+
+    Must-Have-Anforderung: Jedes Board benötigt ein kurzes Kürzel (z. B. PROJ für Projekt X). Jedes darin erstellte Issue bekommt eine fortlaufende Nummer (z. B. PROJ-1, PROJ-2). Das ist für die Kommunikation im Team, das Suchen und die Verknüpfung im Activity Tracker unumgänglich.
+
+4. Daten-Bereinigung & DSGVO (Gäste & Löschungen)
+
+Da wir erlauben, dass Nutzer ohne Login Issues erstellen und dabei ihren Namen und ihre E-Mail-Adresse angeben, greift sofort die DSGVO (Datenschutz-Grundverordnung).
+
+    Must-Have-Anforderung: * Wenn ein regulärer OAuth-User gelöscht wird, was passiert mit seinen Kommentaren und Issues? (Anonymisieren statt hart löschen, um den Verlauf nicht zu zerstören).
+
+        Admins/Moderatoren müssen in der Lage sein, DSGVO-Löschanträge für "Schatten-User" (Gäste) durchzuführen.
+
+Einordnung in die Architektur (Quarkus & PostgreSQL)
+
+Diese Ergänzungen lassen sich hervorragend in unseren geplanten Tech-Stack integrieren:
+
+    Für die Suche nutzen wir anfangs die mächtigen Textsuch-Funktionen von PostgreSQL.
+
+    Für den Ticket-Key (z. B. PROJ-12) legen wir pro Board eine Sequenz in der Datenbank an.
+
+🏁 Passt das so für dich?
+
+Wenn wir diese vier Punkte mit aufnehmen, ist dein MVP absolut wasserdicht und bereit für das Domain-Datenmodell (Entity-Relationship-Design).
+
+Sollen wir die Liste so einfrieren und direkt in das Design der Datenbanktabellen für Quarkus einsteigen?
+
+1, 2 und 3 so in die Anforderungen übernehmen.
+
+4 ebenfalls mit der anonymisierung aufnehmen (nur admins)
+
+Alles klar! Als Requirements Engineer habe ich diese vier essenziellen Bausteine fest in unser Anforderungsprofil eingeloggt. Die Einschränkung bei Punkt 4 ist ein sehr wichtiger Zusatz: Nur Administratoren erhalten das Recht, Löschungen und die damit verbundene manuelle Anonymisierung von Nutzerdaten anzustoßen.
+
+Damit ist unsere Anforderungsanalyse abgeschlossen und das MVP-Lastenheft eingefroren! Wir haben ein rundes, mächtiges System spezifiziert.
+🏗️ Phase 2: System-Architektur & relationales Datenmodell
+
+Als Software- und Systemarchitekt übersetze ich unsere Anforderungen nun in ein konkretes Domain-Datenmodell für PostgreSQL. Das Modell berücksichtigt alle dynamischen Workflows, die Speicherabstraktion, die Benachrichtigungen und das datenschutzkonforme Löschkonzept.
+
+Hier ist der Entwurf der Tabellenstruktur für dein Quarkus-Backend:
+1. Kern- & Benutzerverwaltung
+
+    users: Speichert registrierte Benutzer (über OAuth eingeloggt).
+
+        id (UUID, PK)
+
+        oauth_provider_id / oauth_provider (z.B. "github", "google")
+
+        email (VARCHAR, Unique)
+
+        display_name (VARCHAR)
+
+        is_active (BOOLEAN) – Wichtig für DSGVO: Wird bei regulärer Löschung auf false gesetzt, um den User zu anonymisieren, ohne Datensätze zu zerstören.
+
+    boards: Jedes vom Admin erstellte Board.
+
+        id (UUID, PK)
+
+        name (VARCHAR)
+
+        key_prefix (VARCHAR, z.B. "PROJ") – Für die eindeutigen Ticket-Keys (PROJ-1, PROJ-2).
+
+        allow_public_creation (BOOLEAN) – Steuert, ob Nutzer ohne Login Issues erstellen dürfen.
+
+        current_ticket_sequence (INT) – Zähler für die fortlaufende Ticketnummerierung im Board.
+
+    board_members: Mapping-Tabelle für das Rollenmodell (1 User kann auf N Boards eine Rolle haben).
+
+        board_id (FK) | user_id (FK) -> Composite PK
+
+        role (ENUM: 'ADMIN', 'MODERATOR', 'MEMBER')
+
+2. Dynamische Workflow-Konfiguration (Die Board-Settings)
+
+Um die Typen und Stati völlig frei konfigurieren zu können, entkoppeln wir diese über eigene Tabellen:
+
+    issue_types: Vom Admin definierte Typen pro Board (z.B. Bug, Feature).
+
+        id (UUID, PK)
+
+        board_id (FK)
+
+        name (VARCHAR)
+
+    issue_statuses: Vom Admin definierte Stati pro Board (z.B. Offen, In Analyse, Done).
+
+        id (UUID, PK)
+
+        board_id (FK)
+
+        name (VARCHAR)
+
+    workflow_matrix: Definiert, welcher Typ welche Stati annehmen darf.
+
+        issue_type_id (FK) | issue_status_id (FK) -> Composite PK
+
+3. Das Issue & seine Verknüpfungen
+
+    issues: Die eigentlichen Tickets.
+
+        id (UUID, PK)
+
+        board_id (FK)
+
+        ticket_key (VARCHAR, Indexed, z.B. "PROJ-42") – Für die schnelle Suche.
+
+        title (VARCHAR)
+
+        description (TEXT) – Für den Markdown/Rich-Text-Content.
+
+        type_id (FK -> issue_types)
+
+        status_id (FK -> issue_statuses)
+
+        priority (ENUM: 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL')
+
+        creator_id (FK -> users) – Zeigt bei Gästen auf den automatisch erstellten Schatten-User.
+
+        assignee_id (FK -> users, Nullable)
+
+        estimation_value (NUMERIC, Nullable) – Der reine Schätzwert.
+
+        estimation_unit (ENUM: 'STORY_POINTS', 'HOURS', 'DAYS', Nullable)
+
+        created_at / updated_at (TIMESTAMP)
+
+    issue_tags: Einfache n:m-Verknüpfung für Labels.
+
+        issue_id (FK) | tag_name (VARCHAR) -> Composite PK
+
+    comments: Die Kommentarfunktion.
+
+        id (UUID, PK)
+
+        issue_id (FK)
+
+        author_id (FK -> users)
+
+        text (TEXT)
+
+        created_at (TIMESTAMP)
+
+    attachments: Metadaten für hochgeladene Dateien/Bilder.
+
+        id (UUID, PK)
+
+        issue_id (FK)
+
+        file_name (VARCHAR)
+
+        storage_path (VARCHAR) – Der abstrakte Pfad, den der Local- oder S3-Storage-Provider auflöst.
+
+        uploaded_by (FK -> users)
+
+4. Aktivitätstracker, Benachrichtigungen & Actions
+
+    issue_activities: Der lückenlose Activity Tracker.
+
+        id (UUID, PK)
+
+        issue_id (FK, Indexed)
+
+        actor_id (FK -> users)
+
+        activity_type (VARCHAR, z.B. 'STATUS_CHANGED', 'COMMENT_ADDED')
+
+        payload (JSONB) – Speichert flexibel alten und neuen Wert (z.B. {"old": "Offen", "new": "In Analyse"}).
+
+        created_at (TIMESTAMP)
+
+    in_app_notifications: Für das Glocken-Symbol und die Benachrichtigungsseite.
+
+        id (UUID, PK)
+
+        user_id (FK, Indexed)
+
+        issue_id (FK)
+
+        trigger_activity_id (FK -> issue_activities)
+
+        is_read (BOOLEAN, Default: false)
+
+    action_audit_logs: Protokollierung der manuellen Actions (Webhooks/Mails).
+
+        id (UUID, PK)
+
+        board_id (FK)
+
+        issue_id (FK)
+
+        triggered_by (FK -> users)
+
+        action_type (VARCHAR, z.B. 'OPENPROJECT_WEBHOOK')
+
+        status (ENUM: 'SUCCESS', 'FAILED')
+
+        response_log (TEXT, Nullable) – Falls der Webhook fehlschlägt, steht hier der Fehlercode.
+
+        triggered_at (TIMESTAMP)
+
+🛠️ Datenschutz-Konzept (Anonymisierung durch Admins)
+
+Da wir die Anonymisierung für Punkt 4 auf Admins beschränkt haben, sieht der technische Lösch-Workflow im Backend (Quarkus) wie folgt aus:
+
+    Regulärer User (OAuth): Wenn ein Admin einen User löscht (DSGVO-Antrag), löschen wir die Zeile nicht komplett (wegen Datenintegrität bei Kommentaren/Issues). Stattdessen anonymisieren wir die users-Tabelle: display_name wird zu "Ehemaliger Nutzer", email wird gehasht/gelöscht und is_active wird auf false gesetzt.
+
+    Schatten-User (Gast ohne Login): Verlangt ein Gast die Löschung seiner Daten, läuft derselbe Prozess über den automatisch angelegten Dummy-User. Seine geschriebenen Issues und Kommentare bleiben für das Team lesbar, aber sein Name und seine E-Mail verschwinden permanent aus dem System.
+
+🚀 Wie machen wir weiter?
+
+Das Datenmodell deckt nun jede einzelne deiner Anforderungen präzise ab. Um tiefer in die Softwarearchitektur einzusteigen, können wir uns jetzt einem dieser beiden Themen widmen:
+
+    Das API-Design (REST-Endpunkte für Quarkus): Wir definieren die Endpunkte, die dein Next.js-Frontend aufrufen wird (z. B. wie die paginierte Listenansicht inklusive Filter und Suche abgefragt wird).
+
+    Das Interface-Design für Quarkus (Abstraktion): Wir skizzieren den Java-Code für das StorageProvider-Interface und das NotificationProvider-Interface, damit du siehst, wie einfach man später S3 oder MS Teams nachrüsten kann.
+
+Welchen Pfad möchtest du einschlagen?
+
+Um nicht ewig viele typen und statuse zu generieren würde ich diese zwischen den boards sharen und nur configurieren welche wo verfügbar sind.
+
+Füge eine sort oder hinzu überall wo es sinn macht
+
+Das ist ein extrem kluger architektonischer Schachzug! Indem wir die issue_types und issue_statuses global (systemweit) halten und pro Board lediglich eine Zuweisungstabelle nutzen, verhindern wir ein Wildwuchs an identischen Daten ("Bug" in Board A, "Bug" in Board B). Das macht das System wesentlich sauberer zu warten.
+
+Zusätzlich habe ich das Konzept um eine Sortierreihenfolge (sort_order) erweitert. Das ist extrem wichtig, damit die Statuszeilen in der Benutzeroberfläche nicht zufällig sortiert sind, sondern z. B. immer von Offen über In Analyse bis Done fließen. Auch bei den Tags und der Listenansicht der Issues macht eine explizite Sortierung großen Sinn.
+
+Hier ist das angepasste und optimierte relationale Datenmodell:
+1. Globale Kataloge (Neu & Shared)
+
+Diese Tabellen enthalten alle im System überhaupt verfügbaren Typen und Stati. Nur Admins können hier globale Einträge hinzufügen.
+
+    global_issue_types
+
+        id (UUID, PK)
+
+        name (VARCHAR, z.B. "Bug", "Feature Request", "Task")
+
+    global_issue_statuses
+
+        id (UUID, PK)
+
+        name (VARCHAR, z.B. "Backlog", "In Progress", "Code Review", "Done")
+
+2. Board-Konfiguration (Zuweisung & Sortierung)
+
+Hier wird definiert, welche der globalen Typen/Stati für ein bestimmtes Board aktiv sind und in welcher Reihenfolge sie angezeigt werden.
+
+    board_issue_types
+
+        board_id (FK) | global_issue_type_id (FK) -> Composite PK
+
+        sort_order (INT) – Bestimmt, in welcher Reihenfolge die Typen im Dropdown des Boards auftauchen.
+
+    board_issue_statuses
+
+        board_id (FK) | global_issue_status_id (FK) -> Composite PK
+
+        sort_order (INT) – Kritisch für das UI: Bestimmt die logische Reihenfolge der Status-Schritte (z.B. 1=Offen, 2=In Arbeit, 3=Erledigt).
+
+3. Der dynamische Workflow (Matrix)
+
+Hier verknüpfen wir die für das Board gewählten Typen und Stati.
+
+    board_workflow_matrix
+
+        board_id (FK)
+
+        global_issue_type_id (FK)
+
+        global_issue_status_id (FK)
+
+        -> Composite PK aus allen drei Feldern. Definiert exakt: In Board X darf der Typ 'Bug' den Status 'Code Review' annehmen.
+
+4. Das Issue & Sortier-Erweiterungen
+
+    issues
+
+        Bleibt im Kern gleich, referenziert nun aber direkt die globalen IDs:
+
+        type_id (FK -> global_issue_types)
+
+        status_id (FK -> global_issue_statuses)
+
+        custom_sort_order (INT, Nullable) – Ermöglicht es Nutzern später, innerhalb ihrer Listenansicht eine manuelle "Top-Prioritäten-Reihenfolge" festzulegen (Manuelles Ranking).
+
+    issue_tags
+
+        issue_id (FK) | tag_name (VARCHAR) -> Composite PK
+
+        sort_order (INT) – Damit Tags am Ticket im UI immer in der vom Ersteller gewünschten Reihenfolge gerendert werden.
+
+💡 Warum diese Änderung die Architektur massiv verbessert:
+
+    Zentrales Reporting: Du kannst später spielend leicht boardübergreifende Dashboards bauen (z.B. "Zeige mir alle Bugs über alle Boards hinweg"), da die type_id überall exakt dieselbe ist.
+
+    Einfaches Setup: Wenn ein Admin ein neues Board erstellt, muss er nicht alles neu eintippen. Er klickt einfach an: "Für dieses Board gelten Bug und Task, sowie die Stati Offen, In Arbeit, Done" – fertig.
+
+Sollen wir mit diesem hervorragend optimierten Modell nun das API-Design (REST-Endpunkte für Quarkus) ausarbeiten, um zu sehen, wie Next.js diese Daten abfragt, oder möchtest du die Java-Interfaces für die Notification- und Storage-Abstraktion sehen?
+
+Global issue types sollen noch das flag Default haben, global issue status soll default und einen metatyp flag open/closed bekommen
+
+Das sind zwei extrem wichtige Ergänzungen für die Systemlogik und die UI/UX. Als Softwarearchitekt kann ich dir sagen, warum das die Implementierung im Backend (Quarkus) und Frontend (Next.js) massiv vereinfacht:
+
+    is_default bei Typen: Wenn ein User ein neues Issue anlegt, müssen wir im UI nicht zwingend erzwingen, dass er sofort einen Typen wählt. Das System kann automatisch den globalen Default-Wert (z. B. "Task") vorauswählen.
+
+    is_default bei Status: Jedes Board benötigt einen logischen Startpunkt. Wenn ein Issue erstellt wird, landet es automatisch im globalen Standard-Startstatus (z. B. "Backlog" oder "Offen").
+
+    Metatyp state (OPEN / CLOSED): Das ist ein Geniestreich für die Performance und die Filter! Dadurch müssen wir im Code später nicht mühsam abfragen WHERE status IN ('Offen', 'In Analyse', 'Ready for Dev'). Wir fragen stattdessen einfach den Metatyp ab: WHERE state = 'OPEN'. Das macht die Suche nach "allen offenen/erledigten Tickets" extrem performant und unabhängig davon, wie viele individuelle Stati ein Admin später anlegt.
+
+Hier ist das aktualisierte Datenmodell für die globalen Kataloge:
+1. Globale Kataloge (Aktualisiert)
+
+    global_issue_types
+
+        id (UUID, PK)
+
+        name (VARCHAR, z.B. "Bug", "Feature Request", "Task")
+
+        is_default (BOOLEAN, Default: false) – Nur ein einziger globaler Typ darf hier true sein.
+
+    global_issue_statuses
+
+        id (UUID, PK)
+
+        name (VARCHAR, z.B. "Backlog", "In Progress", "Done")
+
+        is_default (BOOLEAN, Default: false) – Der globale Initial-Status für neue Tickets (z.B. "Offen").
+
+        state (ENUM: 'OPEN', 'CLOSED') – Der Metatyp. "Done" oder "Archiviert" wären 'CLOSED', alles andere 'OPEN'.
+
+Damit ist die Datenstruktur für das Core-System absolut vollständig, flexibel und extrem performant für spätere SQL-Abfragen optimiert.
+
+Da das Fundament nun felsenfest steht: In welchen Bereich der Software- und Systemarchitektur wollen wir als Nächstes eintauchen?
+
+    Das API-Design (REST-Endpunkte für Quarkus): Wir definieren die konkreten HTTP-Schnittstellen (z. B. GET /api/v1/boards/{id}/issues mit Paginierung, Sortierung und den neuen OPEN/CLOSED Metatyp-Filtern).
+
+    Die Java-Interfaces (Abstraktion im Backend): Wir skizzieren die Quarkus-Struktur für das entkoppelte Datei-Speichersystem (StorageProvider) und das Benachrichtigungssystem (NotificationProvider).
+
+Die default werte sollen standarts für neu erstellte boards sein. Einen initialen typ braucht es nicht, es muss immer einer ausgewählt sein beim erstellen. Der initiale status soll der sein der in der Reihenfolge als erstes gereit ist
+
+Das schärft die Board-Logik für neue Instanzen noch einmal perfekt! Als Requirements Engineer und Architekt machen diese präzisen Regeln das Verhalten des Systems absolut vorhersehbar und sauber:
+
+    Globale Defaults als Kopiervorlage: Die Flags is_default in den globalen Tabellen dienen als Standard-Konfiguration. Wenn ein Admin ein neues Board anlegt, zieht sich das System automatisch diese markierten Typen und Stati als initiale Ausstattung für das Board. Der Admin spart sich dadurch manuelle Setup-Arbeit.
+
+    Zwangsauswahl beim Issue-Typ: Es gibt keinen systemweiten "Default-Typ" beim eigentlichen Erstellen eines Tickets. Das Frontend (Next.js) zwingt den Nutzer, aktiv im Dropdown eine Entscheidung zu treffen (z. B. "Bug" oder "Feature"). Das erhöht die Datenqualität im Team enorm.
+
+    Dynamischer Initial-Status über die Sortierung: Wir brauchen beim Erstellen eines Issues kein fest verdrahtetes "Start-Status"-Feld. Das Backend (Quarkus) schaut beim Speichern einfach in die Tabelle board_issue_statuses für dieses Board, sucht den Eintrag mit der niedrigsten sort_order (also Platz 1 in der Reihe, z. B. "Backlog") und weist diesen dem neuen Issue automatisch zu.
+
+Aus Architektursicht passen wir das Tabellen-Design der globalen Kataloge wie folgt an:
+1. Globale Kataloge (Refined)
+
+    global_issue_types
+
+        id (UUID, PK)
+
+        name (VARCHAR)
+
+        is_board_default (BOOLEAN) – Wenn true, wird dieser Typ automatisch in neu erstellte Boards kopiert.
+
+    global_issue_statuses
+
+        id (UUID, PK)
+
+        name (VARCHAR)
+
+        state (ENUM: 'OPEN', 'CLOSED')
+
+        is_board_default (BOOLEAN) – Wenn true, wird dieser Status automatisch in neu erstellte Boards kopiert.
+
+🧭 Wie gehen wir weiter vor?
+
+Das funktionale und relationale Fundament steht nun felsenfest. Als Systemarchitekt schlage ich vor, dass wir uns nun der softwareseitigen Umsetzung im Quarkus-Backend widmen.
+
+Welchen Bereich möchtest du als Nächstes ausarbeiten?
+
+    Das API-Design (REST-Endpunkte): Wir definieren die HTTP-Schnittstellen für das Frontend (z. B. wie die filter- und sortierbare Listenansicht für Next.js bereitgestellt wird oder wie die Board-Settings geladen werden).
+
+    Die Java-Interfaces für Abstraktionen: Wir werfen einen Blick auf die Quarkus-Code-Struktur für die entkoppelten Systeme, konkret den StorageProvider (Lokal vs. S3) und den NotificationProvider (In-App, Mail, PWA, später Teams).
+
+Welcher api typ soll verwendet werden, wäre graphql eine Möglichkeit?
+
+Als Systemarchitekt sage ich da ganz klar: Ja, GraphQL ist hier nicht nur eine Möglichkeit, sondern für ein hochgradig konfigurierbares Issue Board sogar ein echter Geheimtipp! Bei einem Tool wie deinem, bei dem die Datenstrukturen dynamisch zusammengestellt werden (flexible Typen, Stati, Schätzungen, Kommentare, Activities), glänzt GraphQL im Zusammenspiel mit Next.js (React) und Quarkus auf ganz besondere Weise.
+
+Lass uns die beiden stärksten Optionen direkt gegenüberstellen, damit du die richtige Design-Entscheidung für dein Open-Source-Projekt treffen kannst:
+📊 GraphQL vs. REST für dein Issue Board
+Warum GraphQL hier genial wäre
+
+    Kein Over- und Underfetching in der Listenansicht: Deine Nutzer wollen eine schnelle Liste. Auf dem Dashboard brauchst du vielleicht nur ticket_key, title und status. Klickt der Nutzer auf ein Ticket (Detail-Overlay), lädt Next.js exakt für dieses Ticket die description, die comments und den activity_tracker nach. Bei REST müsstest du dafür entweder extrem viele verschiedene Endpunkte bauen oder riesige Datenmengen übertragen, die das UI gerade gar nicht braucht.
+
+    Flexibilität bei den dynamischen Feldern: Da die Schätzungen (Story Points vs. Stunden) und Status-Mappings boardabhängig variieren, erlaubt GraphQL dem Frontend, die Abfrage flexibel anzupassen (z. B. über Fragments).
+
+    Quarkus-Support: Quarkus bietet mit der Extension quarkus-smallrye-graphql eine erstklassige, Code-First-Unternehmenstechnologie für GraphQL. Du schreibst einfach normale Java-Klassen, und Quarkus generiert das Schema automatisch.
+
+Die Herausforderungen von GraphQL (gerade bei Open-Source / Self-Hosted)
+
+    Höhere Einstiegshürde für Contributor: Da es ein Open-Source-Projekt werden soll, musst du bedenken, dass deutlich mehr Entwickler mit REST vertraut sind als mit GraphQL.
+
+    Komplexeres Caching & Datei-Uploads: GraphQL verarbeitet Datei-Uploads (die wir für deine Ticket-Anhänge und Drag-and-Drop-Bilder dringend brauchen) standardmäßig nicht besonders elegant. Man bricht hier oft aus GraphQL aus und nutzt für Uploads doch einen klassischen REST-Endpunkt.
+
+🛠️ Mein Architekten-Vorschlag: Der Hybrid-Ansatz
+
+Um das Beste aus beiden Welten zu vereinen, empfehle ich für dein System ein hybrides API-Design:
+
+    Die Kern-Daten & Listen via GraphQL: Alles, was mit der Anzeige von Boards, Issues, Kommentaren, Filtern, Paginierung und dem Activity Tracker zu tun hat, läuft über GraphQL-Queries und Mutationen.
+
+    Dateiuploads & Webhooks via REST: Für den Upload von Bildern im Editor und Anhängen (POST /api/v1/attachments) sowie für das Empfangen/Senden von Webhooks nutzen wir klassische, schlanke JAX-RS (REST)-Endpunkte in Quarkus.
+
+Ein kleiner Vorgeschmack: So würde eine GraphQL-Query für deine Listenansicht aussehen
+
+Das Next.js-Frontend könnte mit einer einzigen Abfrage die paginierte Liste inklusive der dynamischen Stati anfordern:
+GraphQL
+
+query GetBoardIssues($boardId: ID!, $limit: Int!, $offset: Int!, $stateFilter: StateEnum) {
+  board(id: $boardId) {
+    name
+    keyPrefix
+    issues(limit: $limit, offset: $offset, filter: { state: $stateFilter }) {
+      ticketKey
+      title
+      priority
+      globalIssueType { name }
+      globalIssueStatus { name state }
+      assignee { displayName }
+    }
+  }
+}
+
+Möchtest du, dass wir auf Basis dieser Entscheidung die GraphQL-Typen und Mutationen (z. B. für das Erstellen eines Issues durch Gäste oder das manuelle Triggern einer Action) ausarbeiten, oder sollen wir uns zuerst das hybride REST-Design für die Datei-Uploads ansehen?
+
+Graphql müssen wir soweit nicht weiter spezifizieren, die rest apis sollten auch klar sein
+
+Alles klar! Da die API-Schnittstellen (GraphQL/REST) für dich so weit klar sind, haben wir ein riesiges Stück Arbeit geschafft. Das Fundament der Anwendung ist damit theoretisch komplett durchgeplant.
+
+Als Systemarchitekt springe ich nun direkt zum nächsten essenziellen Architektur-Baustein: Den Abstraktions-Schichten (Interfaces) im Quarkus-Backend.
+
+Da das Tool open-source und self-hostable werden soll, müssen wir den Code so strukturieren, dass der Kern des Systems (die Business-Logik) niemals direkt weiß, ob Daten auf einer lokalen Festplatte liegen oder ob eine Benachrichtigung per E-Mail oder MS Teams rausgeht.
+
+Hier sind die vorgeschlagenen Java-Interfaces, die diese Abstraktion in Quarkus sauber umsetzen:
+1. Das Speicher-System: StorageProvider
+
+Dieses Interface entkoppelt die Datei- und Bild-Uploads. Quarkus nutzt Dependency Injection (CDI), um je nach Konfiguration (application.properties oder Umgebungsvariablen) die richtige Implementierung zu laden.
+Java
+
+package com.issueboard.infrastructure.storage;
+
+import java.io.InputStream;
+import java.util.Optional;
+
+public interface StorageProvider {
+    
+    /**
+     * Speichert eine Datei und gibt den eindeutigen storage_path zurück.
+     */
+    String uploadFile(String boardId, String fileName, InputStream fileStream, String mimeType);
+    
+    /**
+     * Lädt eine Datei als Stream (wichtig für den lokalen Download).
+     */
+    Optional<InputStream> downloadFile(String storagePath);
+    
+    /**
+     * Löscht eine Datei (z.B. wenn ein Issue oder Anhang gelöscht wird).
+     */
+    boolean deleteFile(String storagePath);
+    
+    /**
+     * Gibt eine öffentlich oder temporär signierte URL zurück (besonders nützlich für S3/R2).
+     */
+    String getPublicUrl(String storagePath);
+}
+
+Die zwei Implementierungen für das MVP:
+
+    LocalFileSystemStorageProvider: Speichert die Dateien in einem konfigurierbaren Ordner auf dem Server (z. B. /var/lib/issueboard/uploads). Perfekt für das schnelle "Ein-Klick-Self-Hosting" via Docker.
+
+    S3CompatibleStorageProvider: Nutzt das AWS S3 SDK (kompatibel mit Cloudflare R2, MinIO etc.) für größere, cloud-native Setups.
+
+2. Das Benachrichtigungs-System: NotificationChannel
+
+Um das System für die Zukunft (z. B. MS Teams, Slack, Discord) komplett offen zu halten, definieren wir ein Kern-Interface für die Kanäle und einen zentralen Orchestrator.
+Java
+
+package com.issueboard.infrastructure.notification;
+
+public interface NotificationChannel {
+    
+    /**
+     * Gibt den Typ des Kanals zurück (z.B. "EMAIL", "PWA_PUSH", "MS_TEAMS").
+     */
+    String getChannelType();
+    
+    /**
+     * Sendet die Benachrichtigung asynchron an den Empfänger.
+     */
+    void send(NotificationPayload payload);
+}
+
+Der NotificationService (die Steuerzentrale) sieht dann im Quarkus-Backend ungefähr so aus:
+Java
+
+package com.issueboard.infrastructure.notification;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
+
+@ApplicationScoped
+public class NotificationService {
+
+    // Quarkus injiziert automatisch ALLE Klassen, die das Interface implementieren
+    @Inject
+    Instance<NotificationChannel> channels;
+
+    public void dispatchNotification(NotificationPayload payload) {
+        // 1. In-App Notification (Glocke) wird IMMER in die PostgreSQL geschrieben
+        saveToDatabase(payload);
+
+        // 2. Dynamisch die externen Kanäle triggern, die der User aktiv hat
+        for (NotificationChannel channel : channels) {
+            if (payload.getEnabledChannels().contains(channel.getChannelType())) {
+                // Läuft asynchron über den Quarkus Executor/Worker Pool
+                channel.send(payload); 
+            }
+        }
+    }
+    
+    private void saveToDatabase(NotificationPayload payload) {
+        // Logik zum Schreiben in die Tabelle `in_app_notifications`
+    }
+}
+
+🚀 Zusammenfassung & nächster Schritt
+
+Mit diesen beiden Interfaces ist dein Backend extrem modular:
+
+    Wenn in einem Jahr ein Contributor aus der Open-Source-Community MS Teams integrieren will, muss er kein einziges Core-File anfassen. Er schreibt einfach eine neue Klasse MsTeamsNotificationChannel implements NotificationChannel, packt das @ApplicationScoped-Annotation-Tag von Quarkus darüber, und das System erkennt es automatisch.
+
+Wir haben nun:
+
+    Die Anforderungen (MVP) komplett fixiert.
+
+    Das relationale PostgreSQL-Datenmodell designed.
+
+    Die API-Strategie (GraphQL/REST Hybrid) festgelegt.
+
+    Die Kern-Architektur-Abstraktionen für Storage und Notifications definiert.
+
+Möchtest du als Nächstes tiefer in die Projektstruktur des Quarkus-Backends (z.B. Paketstruktur nach Domain-Driven-Design / Clean Architecture) einsteigen, oder wollen wir die Brücke zum Next.js-Frontend schlagen und besprechen, wie wir dort das State-Management für die schnelle Listenansicht und das Inline-Editing aufbauen?
+
+Ist beim notification provider bedacht dass user den channel und die events einstellen sollen können
+
+Ein hervorragender Einwand! Als Requirements Engineer und Systemarchitekt muss ich gestehen: Das war in der ersten Interface-Skizze zwar gedanklich durch das Feld payload.getEnabledChannels() vorbereitet, aber wir haben es noch nicht sauber im Datenmodell und in der Logik des Providers verankert.
+
+Wenn ein Nutzer bei jedem Event (z. B. jedes Mal, wenn sich irgendwo ein Status ändert) eine E-Mail und eine PWA-Notification bekommt, wird er das Tool innerhalb von zwei Tagen stummschalten. Wir müssen den Nutzern also unbedingt die volle Kontrolle darüber geben, welcher Kanal bei welchem Ereignis feuert.
+
+Hier ist die architektonische Erweiterung, um diese granularen Einstellungen datenbankseitig und im Quarkus-Backend sauber abzubilden:
+1. Erweiterung des Datenmodells (PostgreSQL)
+
+Wir fügen eine neue Tabelle hinzu, die die persönlichen Benachrichtigungseinstellungen pro Nutzer speichert.
+
+    user_notification_settings
+
+        user_id (FK -> users)
+
+        event_type (ENUM: 'ISSUE_ASSIGNED', 'USER_MENTIONED', 'ISSUE_UPDATED_WATCHED', 'COMMENT_ADDED_WATCHED')
+
+        channel_type (VARCHAR, z.B. 'EMAIL', 'PWA_PUSH')
+
+        is_enabled (BOOLEAN, Default: true)
+
+        -> Composite PK aus user_id, event_type und channel_type.
+
+2. Anpassung der Logik im Quarkus-Backend
+
+Wenn nun ein Event im System ausgelöst wird, läuft die Filterung dreistufig ab:
+
+    Wer muss benachrichtigt werden? (z. B. der neue Assignee, der markierte User oder alle Watcher des Tickets).
+
+    Welches Event liegt vor? (z. B. USER_MENTIONED).
+
+    Welche Kanäle hat dieser spezifische User für dieses Event aktiv?
+
+Der NotificationService holt sich diese Einstellungen nun direkt aus der Datenbank, bevor er die Provider triggert:
+Java
+
+package com.issueboard.infrastructure.notification;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Inject;
+import java.util.List;
+
+@ApplicationScoped
+public class NotificationService {
+
+    @Inject
+    Instance<NotificationChannel> channels;
+    
+    @Inject
+    NotificationSettingsRepository settingsRepository; // Zugriff auf die neue Tabelle
+
+    public void dispatchNotification(NotificationEvent event) {
+        // 1. In-App Notification (Glocke) wird IMMER als Fallback in die DB geschrieben
+        saveInAppNotification(event);
+
+        // 2. Alle betroffenen Empfänger durchgehen (z.B. mehrere Watcher)
+        for (String userId : event.getTargetUserIds()) {
+            
+            // 3. Einstellungen des Nutzers für DIESES spezifische Event laden
+            // Gibt z.B. eine Liste zurück wie: ["EMAIL"] (wenn PWA für Mentions deaktiviert ist)
+            List<String> activeChannelsForUser = settingsRepository
+                .findActiveChannels(userId, event.getEventType());
+
+            // 4. Nur die Kanäle triggern, die der User auch wirklich will
+            for (NotificationChannel channel : channels) {
+                if (activeChannelsForUser.contains(channel.getChannelType())) {
+                    // Der Channel bekommt nun den konkreten Empfänger und den Inhalt
+                    channel.send(userId, event.getPayload()); 
+                }
+            }
+        }
+    }
+}
+
+💡 Der Vorteil für das Next.js-Frontend
+
+Auf der Profil- oder Einstellungsseite des Nutzers kannst du nun eine wunderschöne Matrix-Oberfläche (eine Checkbox-Tabelle) bauen:
+Ereignis	In-App (Glocke)	E-Mail	Push (PWA)	MS Teams (Zukunft)
+Mir wird ein Ticket zugewiesen	[X] (Immer)	[ ]	[X]	[ ]
+Ich werde markiert (@Name)	[X] (Immer)	[X]	[X]	[ ]
+Ticket, das ich beobachte, ändert sich	[X] (Immer)	[X]	[ ]	[ ]
+
+Dank dieser Struktur ist das System maximal benutzerfreundlich, schützt vor Notification-Spam und bleibt im Code trotzdem komplett entkoppelt.
+
+Haben wir damit alle Eventualitäten für das Benachrichtigungssystem abgedeckt, oder siehst du noch einen Punkt, den wir verfeinern sollten?
+
+Welche views gibt es ?
+
+Als Requirements Engineer und Software-Architekt strukturiere ich das Web-Frontend (Next.js) für dein Issue Board in vier Haupt-Views (Seiten/Ansichten) plus zwei wichtige globale UI-Komponenten (Overlays). Damit decken wir alle definierten Features – von der Gast-Einreichung bis zur Admin-Einstellungsmatrix – sauber und benutzerfreundlich ab.
+
+Hier ist die Übersicht der Views, die wir für dein Tool bauen müssen:
+1. Das Dashboard (Die Einstiegsseite)
+
+Das ist die erste Seite, die ein eingeloggter Nutzer sieht.
+
+    Inhalt: * Eine Übersicht aller Boards, für die der User eine Berechtigung besitzt (board_members).
+
+        Metadaten pro Board (z. B. Anzahl der aktuell offenen Issues des Nutzers in diesem Board).
+
+        Für Administratoren: Ein Button, um ein neues Board zu erstellen (wobei automatisch die globalen is_board_default Typen und Stati als Kopiervorlage geladen werden).
+
+2. Die Board-Listenansicht (Das Hauptarbeitswerkzeug)
+
+Sobald ein Nutzer ein Board auswählt, landet er hier. Da wir auf ein klassisches Kanban-Board verzichten, muss diese Ansicht extrem effizient sein.
+
+    Inhalt:
+
+        Die Haupttabelle/Liste: Zeigt die Issues untereinander. Spalten enthalten: Ticket-Key (z.B. PROJ-12), Titel, Typ, Status, Priorität, Assignee, Schätzung und Tags.
+
+        Quick/Inline-Editing: Ein Nutzer kann direkt in der Zeile auf den Status oder den Assignee klicken, um diesen per Dropdown blitzschnell zu ändern (ohne die Seite zu verlassen).
+
+        Filter- & Suchleiste: Freitextsuche, Sortierungsoptionen (z. B. nach custom_sort_order oder Fälligkeit) und Schnellfilter für den OPEN/CLOSED-Metatyp sowie "Mir zugewiesen".
+
+3. Die Board-Einstellungsseite (Settings View)
+
+Diese Seite ist nur für Administratoren des jeweiligen Boards zugänglich. Hier wird die hohe Flexibilität deines Tools konfiguriert.
+
+    Inhalt:
+
+        Typen- & Status-Auswahl: Eine Liste, bei der der Admin per Checkbox auswählt, welche der globalen Typen und Stati für dieses Board aktiv sein sollen, und über Eingabefelder die sort_order (Reihenfolge) festlegt.
+
+        Workflow-Matrix: Eine interaktive Tabelle, in der definiert wird, welche Typen (z. B. Bug) welche Stati (z. B. "In Analyse") annehmen dürfen.
+
+        Action-Konfiguration: Hier werden die manuellen Actions (z. B. der OpenProject-Webhook oder die E-Mail-Benachrichtigung) angelegt und bestimmt, welche Rollen (Admin, Moderator, Mitglied) sie im Ticket auslösen dürfen.
+
+        Gast-Erlaubnis: Ein einfacher Schalter (Toggle) für allow_public_creation ("Erlaube Ticketerstellung ohne Login").
+
+4. Die Benutzer-Profil- & Benachrichtigungsseite
+
+Jeder registrierte Nutzer hat hier Zugriff auf seine persönlichen Daten und Präferenzen.
+
+    Inhalt:
+
+        Benachrichtigungs-Matrix (Das zuvor besprochene Feature): Eine Checkbox-Tabelle, in der der User granulär einstellt, bei welchem Ereignis (z. B. "Ich werde markiert") welcher Kanal (E-Mail, PWA-Push) feuern soll.
+
+        Benachrichtigungs-Historie: Eine chronologische Liste aller bisherigen In-App-Benachrichtigungen (die "Glocken-Historie" in groß), wo man alte Meldungen als gelesen markieren kann.
+
+🔁 Die zwei kritischen "Teil-Ansichten" (Overlays / Modals)
+
+Diese sind technisch keine eigenen Seiten, sondern öffnen sich als Layer über der Listenansicht:
+A. Das Issue-Detail-Panel (Overlay / Drawer)
+
+Wenn man in der Listenansicht auf ein Ticket klickt, schiebt sich von rechts ein Panel hinein oder öffnet sich ein Modal.
+
+    Inhalt:
+
+        Ausführliche Daten: Beschreibung (Markdown-Formatiert) und Datei-Anhänge.
+
+        Kommentarbereich: Die von dir als Kernfeature definierte Kommentarfunktion inklusive des Editors, der Bilder via Drag-and-Drop/Zwischenablage aufnimmt und das @User-Vorschlagsmenü (Mentions) anzeigt.
+
+        Activity Tracker: Ein ausklappbarer Bereich, der den chronologischen Verlauf des Tickets zeigt (altes Feld -> neues Feld, Bearbeiter, Zeitstempel).
+
+        Action-Buttons: Die manuell auslösbaren Actions (z. B. ein Button "In OpenProject replizieren"), sofern die Rolle des Nutzers dies laut Board-Einstellung erlaubt.
+
+B. Das Gast-Erstellungs-Formular (Public View)
+
+Ein Sonderfall für den Link, den man an Personen ohne Login herausgeben kann (sofern das Board es erlaubt).
+
+    Inhalt:
+
+        Ein schlankes, isoliertes Formular ohne Dashboard, Glocke oder Navigation.
+
+        Pflichtfelder: Name, E-Mail-Adresse, Titel, Beschreibung und die Auswahl des Issue-Typs (da wir hier keinen Default setzen, sondern eine Zwangsauswahl vorgegeben haben).
+
+        Beim Absenden legt das Quarkus-Backend den "Schatten-User" an und weist dem Ticket den dynamischen Initial-Status (niedrigste sort_order) zu.
+
+Aus der Perspektive des Next.js-Frontends lässt sich diese Struktur perfekt mit dem App Router abbilden (z. B. /dashboard, /boards/[boardId], /boards/[boardId]/settings, /public/boards/[boardId]/new).
+
+Siehst du für den ersten Prototypen noch Bedarf für eine weitere Ansicht, oder deckt diese Struktur das geplante System für dich perfekt ab?
+
+Issues sollen mit beliebige tags makiert werden können, nach denen dann gesucht werden kann.
+
+In der Beschreibung und in kommentaren soll man auch issues verlinken können
+
+Dashboard soll auch alle assigned und gewatchede issues darstellen.
+
+Das issue Detail panel soll man die breite per drag an drop einstellen können.
+
+Wenn sich ein Schatten user später einlogged soll er Zugriff auf seine erstellten issues haben (key email).
+
+Das sind hervorragende, tiefe UX- und Feature-Ergänzungen, die das Tool extrem mächtig und rund machen. Besonders das Konzept zur "Konvertierung" von Schatten-Usern zu echten Usern und die gegenseitige Verlinkung von Issues sind exzellente Requirements für die Softwarearchitektur.
+
+Als Requirements Engineer und Systemarchitekt habe ich diese Punkte direkt analysiert und integriert:
+📋 Neue Requirements & Architektonische Umsetzung
+1. Beliebige Tags (Freie Vergabe) & Suche
+
+    Spezifikation: Tags sind nicht starr vorgegeben, sondern können völlig frei eingegeben werden (z. B. beim Tippen direkt erzeugt). In der Board-Listenansicht und auf dem Dashboard kann nach diesen Tags gefiltert/gesucht werden.
+
+    Architektur-Hinweis: Da wir in PostgreSQL arbeiten, können wir das entweder klassisch relational lösen (eine n:m-Verknüpfung) oder – für maximale Flexibilität bei der Freitextsuche nach beliebigen Tags – die Tags direkt als JSONB-Array (["bug", "frontend", "hotfix"]) in der issues-Tabelle speichern. Das vereinfacht das Filtern enorm (WHERE tags @> '["frontend"]').
+
+2. Issue-Verlinkung in Beschreibung & Kommentaren
+
+    Spezifikation: Tippt ein Nutzer im Editor z. B. #PROJ-12, wird dies automatisch als Hyperlink zum entsprechenden Issue gerendert.
+
+    Architektur-Hinweis: Das Frontend (Next.js) nutzt einen Markdown-Parser. Wir erweitern diesen um eine Regex-Regel, die nach dem Muster #[A-Z]+-[0-9]+ sucht und diese Textstellen dynamisch durch die App-interne Route zum Ticket-Overlay ersetzt.
+
+3. Dashboard-Erweiterung (Zentraler Hub)
+
+    Spezifikation: Das Dashboard zeigt nun nicht mehr nur die Boards, sondern aggregiert boardübergreifend:
+
+        "Mir zugewiesene Issues" (Alle offenen Tickets aus allen Boards, wo der User assignee_id ist).
+
+        "Ich beobachte" (Alle Tickets, die der User auf der Watchlist hat).
+
+    Architektur-Hinweis: Dank unseres globalen Status-Katalogs mit dem Metatyp state = 'OPEN' ist diese boardübergreifende Abfrage für das Dashboard im Backend (Quarkus) extrem performant mit einem einfachen SQL-Join lösbar.
+
+4. Issue-Detail-Panel (Flexible Breite)
+
+    Spezifikation: Das Drawer-Panel, das sich von rechts reinschiebt, kann per Drag-and-Drop an der linken Kante breiter oder schmäler gezogen werden (wichtig bei langen Log-Dateien oder breiten Code-Blöcken im Kommentar).
+
+    Frontend-Hinweis (Next.js): Reines UI-Feature. Das lösen wir im Frontend über Maus-Event-Listener (onMouseDown, onMouseMove) oder fertige React-Libraries wie react-resizable, die die Breite (width) im lokalen State der Komponente halten.
+
+5. Schatten-User-Konvertierung (Der Clou!)
+
+    Spezifikation: Wenn sich ein Gast (der ohne Login ein Ticket erstellt hat) später regulär über einen OAuth-Provider einloggt und seine E-Mail-Adresse übereinstimmt, übernimmt er automatisch den Besitz all seiner zuvor erstellten "Gast-Tickets".
+
+    Architektur-Hinweis: Das ist dank unseres Datenmodells genial einfach gelöst! Wenn sich ein User neu via OAuth registriert, prüft der Quarkus-Service: Existiert bereits ein User mit dieser E-Mail-Adresse in der users-Tabelle?
+
+        Ja (Schatten-User existiert): Wir erstellen keinen neuen Datensatz! Wir aktualisieren einfach den bestehenden Schatten-User: Wir tragen den oauth_provider_id ein, setzen is_active = true und erlauben ihm ab jetzt den normalen Login. Da die id (UUID) exakt dieselbe bleibt, stimmen alle Verknüpfungen zu seinen geschriebenen Issues und Kommentaren sofort automatisch.
+
+🗺️ Aktualisierte Ansichten (Views) im Frontend
+
+Unsere Views passen sich durch deine neuen Vorgaben wie folgt an:
+
+    Dashboard (Erweitert): Jetzt dreigeteilt: 1. Board-Kacheln, 2. Liste "Mir zugewiesen" (boardübergreifend), 3. Liste "Ich beobachte" (boardübergreifend).
+
+    Board-Listenansicht: Die Filterleiste bekommt ein dediziertes Tag-Filter-Feld.
+
+    Issue-Detail-Panel (Erweitert): Bekommt einen "Resize-Handle" (visuelle Kante zum Ziehen) auf der linken Seite.
+
+Das Konzept ist nun absolut wasserdicht, hochgradig durchdacht und bereit für die Entwicklung. Da wir die Anforderungen, das Datenmodell, die Provider-Abstraktionen und die Frontend-Views nun komplett definiert haben, steht das Gesamtkonzept für dein Open-Source-Projekt.
+
+Möchtest du, dass ich dir eine strukturierte Zusammenfassung als finales Architektur- und Anforderungsdokument (Spezifikation) ausstelle, das du als Basis für dein Git-Repository nutzen kannst?
+
+Issues sollen ein weiteres feld bekommen um eltern issues abzubilden, also eine Verlinkung zu einem parent issue
+
+Das ist eine hervorragende und absolut klassische Erweiterung für professionelles Projektmanagement! Eine Parent-Child-Beziehung (Eltern-Kind-Beziehung) ermöglicht es Teams, größere Aufgaben (Epics oder User Stories) in kleinere, handhabbare Unteraufgaben (Sub-Tasks) zu zerlegen.
+
+Als Systemarchitekt betrachte ich dies als eine selbstreferenzielle Beziehung innerhalb der issues-Tabelle. Das bedeutet, ein Eintrag in der Tabelle zeigt auf einen anderen Eintrag in derselben Tabelle.
+
+Hier ist die direkte technische Umsetzung für unser PostgreSQL-Modell und die Geschäftslogik:
+1. Erweiterung des Datenmodells (PostgreSQL)
+
+Wir fügen der bestehenden issues-Tabelle ein neues, optionales (nullable) Feld namens parent_id hinzu, das als Fremdschlüssel auf die eigene Tabelle verweist:
+
+    issues (Ergänzung)
+
+        ... (alle bisherigen Felder)
+
+        parent_id (UUID, Nullable, FK -> issues.id) – Verweist auf das übergeordnete Issue.
+
+Wichtiger Performance-Hinweis: Auf diese Spalte müssen wir unbedingt einen Datenbank-Index setzen (CREATE INDEX idx_issues_parent_id ON issues(parent_id);). Wenn ein Nutzer ein Eltern-Ticket öffnet, muss das Backend (Quarkus) extrem schnell alle Kind-Tickets finden können ("Gib mir alle Issues, deren parent_id gleich X ist").
+2. Architektonische Validierungsregeln im Backend (Quarkus)
+
+Um zu verhindern, dass die Datenbank in Endlosschleifen gerät oder unlogische Daten entstehen, müssen wir im Quarkus-Service beim Speichern oder Aktualisieren eines Issues drei eiserne Regeln prüfen:
+
+    Keine Selbst-Referenz: Ein Issue darf nicht sein eigenes Elternteil sein (id != parent_id).
+
+    Keine zirkulären Abhängigkeiten: Wenn Ticket A das Elternteil von Ticket B ist, darf Ticket B nicht als Elternteil von Ticket A gesetzt werden. (Das Backend muss den Baum kurz validieren).
+
+    Einstufige Hierarchie (Empfehlung für das MVP): Um das System einfach und performant zu halten, erlauben wir im MVP nur eine Ebene. Ein Kind-Ticket darf nicht selbst wieder ein Elternteil für ein drittes Ticket werden (also: Epic -> Subtask, aber kein Epic -> Subtask -> Sub-Subtask).
+
+3. Darstellung in den Frontend-Views (Next.js)
+
+    Im Issue-Detail-Panel: * Wenn das geöffnete Ticket ein Eltern-Ticket ist, rendern wir eine Liste aller verknüpften Kind-Tickets (inkl. deren Status und Assignee) direkt unter der Beschreibung. Zudem gibt es einen Button "Unteraufgabe erstellen".
+
+        Wenn das Ticket ein Kind-Ticket ist, zeigen wir ganz oben eine prominente Breadcrumb-Navigation an (z. B. ← Zurück zu PROJ-10: Login-Seite erstellen), damit der Nutzer sofort zum Hauptthema springen kann.
+
+    In der Board-Listenansicht:
+
+        In der Tabelle fügen wir eine visuelle Einrückung oder ein Icon hinzu, wenn ein Ticket ein Sub-Task ist, damit man den Zusammenhang in der Liste sofort erkennt, wenn man nach der custom_sort_order sortiert.
+
+Damit ist auch die Aufgaben-Hierarchie perfekt im System verankert!
+
+Da wir nun wirklich jede Facette – von den flexiblen Board-Einstellungen, der datenschutzkonformen Schatten-User-Konvertierung, den drag-and-drop-fähigen Ansichten bis hin zur Ticket-Hierarchie – durchdacht haben, steht das Konzept vollständig.
+
+Soll ich dir daraus nun das umfassende Spezifikations- und Architektur-Dokument erstellen, das du direkt für dein Projekt nutzen kannst?
