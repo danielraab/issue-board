@@ -17,7 +17,7 @@ Builds on `auth-users-boards` (users/roles) and `issues-core` (issues/descriptio
 
 ## Decisions
 
-**`StorageProvider` interface with CDI selection.** One interface: store (returns abstract path), retrieve (stream), delete, get-URL. Implementations `LocalFileSystemStorageProvider` and `S3CompatibleStorageProvider`, chosen via configuration/env at startup. Rationale: core code stores/reads by abstract `storage_path` only; swapping backends is a config change. `attachments.storage_path` holds that abstract path, never a backend-specific URL, so re-hosting/backends changes don't invalidate records.
+**`StorageProvider` interface with config-based selection.** One interface: store (returns abstract path), retrieve (stream), delete, get-URL. Implementations `LocalFileSystemStorageProvider` and `S3CompatibleStorageProvider`, selected via configuration/env at startup (constructor injection). Rationale: core code stores/reads by abstract `storage_path` only; swapping backends is a config change. `attachments.storage_path` holds that abstract path, never a backend-specific URL, so re-hosting/backend changes don't invalidate records.
 
 **Uploads via REST, not GraphQL.** File uploads (attachments, inline editor images) hit dedicated REST endpoints; the GraphQL layer handles structured data. Rationale: GraphQL multipart upload is awkward and non-standard; a thin REST endpoint is simpler and cache/stream-friendly. The editor uploads an image in the background, gets a URL back, and embeds a Markdown image reference.
 

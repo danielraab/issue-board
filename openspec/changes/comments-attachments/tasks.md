@@ -3,7 +3,7 @@
 - [ ] 1.1 Define `StorageProvider` interface (store→path, retrieve stream, delete, getUrl)
 - [ ] 1.2 Implement `LocalFileSystemStorageProvider` (configurable directory)
 - [ ] 1.3 Implement `S3CompatibleStorageProvider` (S3/R2/MinIO; public or signed URLs)
-- [ ] 1.4 Wire configuration/env-based provider selection (CDI)
+- [ ] 1.4 Wire configuration/env-based provider selection (constructor injection; choose implementation at startup based on config)
 
 ## 2. Data model
 

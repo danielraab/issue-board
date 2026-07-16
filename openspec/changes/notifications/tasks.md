@@ -15,7 +15,7 @@
 - [ ] 3.1 Define `NotificationChannel` interface (channelType + send)
 - [ ] 3.2 Implement email channel
 - [ ] 3.3 Implement PWA push channel (service worker, VAPID, subscriptions)
-- [ ] 3.4 Channel discovery by type (CDI); addable without core changes
+- [ ] 3.4 Channel registry pattern: channels register at startup; addable without core changes
 
 ## 4. Dispatch pipeline
 

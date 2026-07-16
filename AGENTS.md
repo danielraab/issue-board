@@ -10,8 +10,8 @@ Root guidance for AI agents and contributors. This file orients you; the per-are
 
 | Path | What it is | Detailed guide |
 | --- | --- | --- |
-| `frontend/` | Next.js 16 (App Router) + React 19 + TypeScript + Tailwind v4, pnpm, Biome | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
-| `backend/` | Quarkus 3.37 (Java 25) + Gradle, hybrid GraphQL + REST, PostgreSQL target | [`backend/AGENTS.md`](backend/AGENTS.md) |
+| `frontend/` | React 19 + Vite + TanStack Router/Query + TypeScript + Tailwind v4, pnpm, Biome | [`frontend/AGENTS.md`](frontend/AGENTS.md) |
+| `backend/` | Go + Gin + gqlgen + pgx/v5, hybrid GraphQL + REST, PostgreSQL | [`backend/AGENTS.md`](backend/AGENTS.md) |
 | `openspec/` | Spec-driven change proposals, specs, and tasks (OpenSpec) | see below |
 | `docs/` | Background material (requirements analysis, design chats) | — |
 
@@ -19,8 +19,8 @@ Root guidance for AI agents and contributors. This file orients you; the per-are
 
 ## Architecture at a glance
 
-- **Frontend ↔ Backend** communicate over a **hybrid GraphQL + REST** API. The frontend is server-first (RSC); backend calls happen on the server layer, not from the browser.
-- **Backend** is a layered Quarkus service (Resource → Service → persistence) backed by **PostgreSQL**. Authentication is **OAuth/OIDC-based**; authorization is **per-board roles** plus an instance super-admin.
+- **Frontend ↔ Backend** communicate over a **hybrid GraphQL + REST** API. The frontend is a client-side SPA (React 19 + Vite); all data fetching happens in the browser via TanStack Query against the Go backend.
+- **Backend** is a layered Go service (Gin handler / gqlgen resolver → service → store) backed by **PostgreSQL** via pgx/v5. Authentication supports **OAuth/OIDC**, **magic link**, and **passkeys (WebAuthn)**; sessions are stored server-side with an httpOnly cookie. Authorization is **per-board roles** plus an instance super-admin.
 - **Domain core**: users (including claimable shadow users for login-free submissions), boards, and issues (tickets with per-board keys, statuses, workflows, tags, hierarchy). See `openspec/changes/` for the full model.
 
 ## Spec-driven workflow (OpenSpec)
